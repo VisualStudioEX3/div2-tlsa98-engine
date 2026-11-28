@@ -5,8 +5,10 @@
     Engine interface.
 */
 
-#define GLOBALS
+#include <assert.h>
+#undef assert
 
+#define GLOBALS
 #include "H/ENGINE.H"
 #include "H/FILELOG.H"
 #include "H/SERVICES/MEM.H"
@@ -29,9 +31,15 @@ typedef struct
 
 typedef struct
 {
+    assert_message_f assertMessage;
+} _debug_t;
+
+typedef struct
+{
     int signature;
     version_t *version;
     _service_provider_t *services;
+    _debug_t *debug;
 } _tlsa98_engine_t;
 
 static int servicesCount = 0;
@@ -123,6 +131,34 @@ static void setEngineVersion()
     }
 }
 
+// Debug functions //
+
+static void _assert(const bool condition, const string expr, const string message)
+{
+    if (!condition)
+    {
+#ifndef NDEBUG
+        if (message == NULL)
+            logMessage(LOG_CRITICAL, "%s:%d: %s", __FILE__, __LINE__, expr);
+        else
+            logMessage(LOG_CRITICAL, "%s | %s:%d: %s", message, __FILE__, __LINE__, expr);
+
+        __assert(0, expr, __FILE__, __LINE__);
+#else
+        logMessage(LOG_CRITICAL, message == NULL ? "Assertion failed!" : message);
+        abort();
+#endif
+    }
+}
+
+static void setEngineDebugFunctions()
+{
+    _engine->debug = (_debug_t *)malloc(sizeof(_debug_t));
+    {
+        _engine->debug->assertMessage = _assert;
+    }
+}
+
 static void initializeEngineInterface()
 {
     logMessage(LOG_DEBUG, "Initializing engine interface...");
@@ -135,6 +171,7 @@ static void initializeEngineInterface()
         setEngineSignature();
         setEngineVersion();
         initializeServiceProvider();
+        setEngineDebugFunctions();
     }
 
     logMessage(LOG_DEBUG, "Engine interface initialized.");

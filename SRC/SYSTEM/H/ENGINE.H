@@ -8,7 +8,6 @@
 #ifndef __SYSTEM_DLL_ENGINE_H_
 #define __SYSTEM_DLL_ENGINE_H_
 
-#include <assert.h>
 #include <stdarg.h>
 #include <string.h>
 #include "TYPES.H"
@@ -67,6 +66,21 @@ typedef struct
     const get_registered_services_count count;
 } service_provider_t;
 
+typedef void (*assert_message_f)(bool, string, string);
+
+/// @brief Diagnostic functions.
+typedef struct
+{
+    /**
+     * @brief Asserts a condition.
+     * @param condition Condition to assert.
+     * @param expression String representation of the expresion to assert.
+     * @param message Optional. Message to log with the diagnostic data.
+     * @remarks Use [assert] or [assertm] macro instead.
+     */
+    const assert_message_f assertMessage;
+} debug_t;
+
 /**
  * @brief TLSA98 Engine main interface.
  * @remarks This interface exposes the main access to engine services and other relevant data or implementations across the different engine libraries. The struct setup is designed to remplace the DIV Games Studio _net struct, occuping the same space.
@@ -87,6 +101,9 @@ typedef struct
 
     /// @brief Engine services provider.
     const service_provider_t *services;
+
+    /// @brief Diagnostic functions.
+    const debug_t *debug;
 } tlsa98_engine_t;
 
 /**
@@ -200,5 +217,42 @@ typedef struct
  * @remarks This functions always must be called at the end of an exported function to DIV program.
  */
 #define div_return(value) retval(value)
+
+/**
+ * @brief Evaluates a condition and terminates the execution if it fails.
+ * @param expr Expression to evaluate.
+ * @remarks This macro defines a custom version of the standard assert macro, thats output the diagnostic data if [NDEBUG] is not defined on our file logger.
+ *
+ * Using this example:
+ * ```assert(2 + 2 == 5);```
+ *
+ * The output message sender to logger is formatted as follow:
+ * "2026-10-14 19:28:18 | CRITICAL | foo.c:42: 2 + 2 == 5"
+ *
+ * If [NDEBUG] macro is defined, the diagnostic data is omited:
+ * "2026-10-14 19:28:18 | CRITICAL | Assertion failed!"
+ *
+ * IMPORTANT: In TLSA98 Engine, by design, this macro always terminates the execution of the program, even if [NDEBUG] macro is defined. Use this assertion macro to define break points (in a meaning of terminate the execution) on critical conditions in case of error.
+ */
+#define assert(expr) engine->debug->assertMessage(expr, #expr, NULL)
+
+/**
+ * @brief Evaluates a condition and terminates the execution if it fails.
+ * @param expr Expression to evaluate.
+ * @param message Message to log in case of assertion failed.
+ * @remarks This macro defines a custom version of the standard assert macro, thats output a message (and the diagnostic data if [NDEBUG] is not defined) on our file logger.
+ *
+ * Using this example:
+ * ```assertm(2 + 2 == 5, "It's not 1984!");```
+ *
+ * The output message sender to logger is formatted as follow:
+ * "2026-10-14 19:28:18 | CRITICAL | It's not 1984! | foo.c:42: 2 + 2 == 5"
+ *
+ * If [NDEBUG] macro is defined, the diagnostic data is omited:
+ * "2026-10-14 19:28:18 | CRITICAL | It's not 1984!"
+ *
+ * IMPORTANT: In TLSA98 Engine, by design, this macro always terminates the execution of the program, even if [NDEBUG] macro is defined. Use this assertion macro to define break points (in a meaning of terminate the execution) on critical conditions in case of error.
+ */
+#define assertm(expr, message) engine->debug->assertMessage(expr, #expr, message)
 
 #endif
