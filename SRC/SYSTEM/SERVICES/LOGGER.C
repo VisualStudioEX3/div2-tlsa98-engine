@@ -134,7 +134,7 @@ void registerLoggerService()
     service.criticalArgs = logCriticalArgs;
     service.addListener = addListener;
 
-    assert(addService(LOGGER_SERVICE, &service));
+    assertm(addService(LOGGER_SERVICE, &service), "Error registering logger service.");
 
     logMessage(LOG_DEBUG, "Logger service initialized.");
 }

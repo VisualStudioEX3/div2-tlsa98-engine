@@ -103,7 +103,7 @@ void registerDateTimeService()
     service.getDateTimeNotAlloc = getDateTimeNotAlloc;
     service.dateTimeToString = dateTimeToString;
 
-    assert(addService(DATETIME_SERVICE, &service));
+    assertm(addService(DATETIME_SERVICE, &service), "Error registering datetime service.");
 
     logger->debug("DateTime service initialized.");
 }

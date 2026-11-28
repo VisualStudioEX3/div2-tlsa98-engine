@@ -45,7 +45,7 @@ void registerFooService()
     logger->debug("Initializating FOO service...");
 
     service.getHelloWorldMessage = getHelloWorldMessage;
-    assert(addService(FOO_SERVICE, &service));
+    assertm(addService(FOO_SERVICE, &service), "Error registering FOO service.");
 
     logger->debug("FOO service initialized.");
 }

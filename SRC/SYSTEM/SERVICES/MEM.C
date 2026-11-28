@@ -82,7 +82,7 @@ void registerMemService()
     service.copyTo = memoryCopyTo;
     service.equals = memoryEquals;
 
-    assert(addService(MEM_SERVICE, &service));
+    assertm(addService(MEM_SERVICE, &service), "Error registering memory service.");
 
     logger->debug("Memory service initialized.");
 }
