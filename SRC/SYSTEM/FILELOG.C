@@ -25,7 +25,10 @@ static char logTimeStamp[LOG_TIMESTAMP_LENGTH];
 static char messageBuffer[LOG_MESSAGE_MAX_LENGTH];
 static E_LOG_LEVEL minimalLogLevel = LOG_DEBUG;
 
-// Local macros pointed right to DIV2.H:
+#define malloc(size) div_malloc(size)
+#define free(ptr) div_free(ptr)
+#define fopen(filename, mode) div_fopen(filename, mode)
+#define fclose(file) div_fclose(file)
 #define va_copy(dst, src) memcpy((void *)dst, (void *)src, sizeof(va_list));
 
 static struct tm *getLocalDateTime()
