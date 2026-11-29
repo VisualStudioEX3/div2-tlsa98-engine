@@ -56,7 +56,7 @@ static char *getFilenameTimeStamp()
     // 2026-10-14 -> "20261014":
     const size_t size = sizeof(char) * strlen("20261014") + 1;
 
-    char *timeStamp = (char *)malloc(size);
+    char *timeStamp = malloc(size);
     struct tm *dateTime = getLocalDateTime();
 
     strftime(timeStamp, size, "%Y%m%d", dateTime);
@@ -69,7 +69,7 @@ static char *getLogFilename()
     const size_t size =
         sizeof(char) * strlen("LOGS\\20261014.LOG") + 1;
 
-    char *filename = (char *)malloc(size);
+    char *filename = malloc(size);
     char *timeStamp = getFilenameTimeStamp();
 
     sprintf(filename, "%s\\%s.LOG", LOGS_FOLDERNAME, timeStamp);

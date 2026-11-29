@@ -99,7 +99,7 @@ static bool registerService(const service_id_t id, const void *service)
 void initializeServiceProvider()
 {
     // Create and initialize the service provider:
-    _engine->services = (_service_provider_t *)malloc(sizeof(_service_provider_t));
+    _engine->services = malloc(sizeof(_service_provider_t));
     {
         _engine->services->add = registerService;
         _engine->services->get = findService;
@@ -118,7 +118,7 @@ static void setEngineSignature()
 
 static void setEngineVersion()
 {
-    _engine->version = (version_t *)malloc(sizeof(version_t));
+    _engine->version = malloc(sizeof(version_t));
     {
         version_t *version = _engine->version;
 
@@ -153,7 +153,7 @@ static void _assert(const bool condition, const string expr, const string messag
 
 static void setEngineDebugFunctions()
 {
-    _engine->debug = (_debug_t *)malloc(sizeof(_debug_t));
+    _engine->debug = malloc(sizeof(_debug_t));
     {
         _engine->debug->assertMessage = _assert;
     }

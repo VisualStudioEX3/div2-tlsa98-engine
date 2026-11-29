@@ -76,7 +76,7 @@ static void getDateTimeNotAlloc(datetime_t *dateTime)
 
 static datetime_t *getDateTime()
 {
-    datetime_t *dateTime = (datetime_t *)malloc(sizeof(datetime_t));
+    datetime_t *dateTime = malloc(sizeof(datetime_t));
 
     getDateTimeNotAlloc(dateTime);
 
