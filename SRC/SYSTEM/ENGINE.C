@@ -113,7 +113,7 @@ static void setEngineSignature()
 {
     _engine->signature = TLSA98_ENGINE_SIGNATURE;
 
-    logMessage(LOG_INFO, "Engine signature: 0x%x", _engine->signature);
+    logMessage(LOG_INFO, "Engine signature: %#x", _engine->signature);
 }
 
 static void setEngineVersion()
