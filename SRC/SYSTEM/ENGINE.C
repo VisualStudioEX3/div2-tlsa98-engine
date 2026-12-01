@@ -44,7 +44,7 @@ typedef struct
 } _tlsa98_engine_t;
 
 static int servicesCount = 0;
-static service_t servicesContainer[32];
+static service_t *servicesContainer;
 static _tlsa98_engine_t *_engine;
 
 // Debug functions //
@@ -117,26 +117,42 @@ static const void *findService(const service_id_t id)
     return NULL;
 }
 
-static bool registerService(const service_id_t id, const void *service)
+static const void *_getService(const service_id_t id)
 {
-    if (servicesCount < 32 && findService(id) == NULL)
-    {
-        logMessage(LOG_DEBUG, "Registering service %d...", id);
-        {
-            servicesContainer[servicesCount].id = id;
-            servicesContainer[servicesCount].service = (void *)service;
-            servicesCount++;
-        }
-        logMessage(LOG_DEBUG, "Service %d registered.", id);
+    const void *service = findService(id);
 
-        return true;
-    }
-    else
-    {
-        logMessage(LOG_CRITICAL, "Error registering service %d.", id);
+    _assertm1(findService(id) != NULL, "Service with id %d not found.", id);
 
-        return false;
+    return service;
+}
+
+static service_t *createNewServiceSlot()
+{
+    size_t size = sizeof(service_t) * ++servicesCount;
+    service_t *resizedContainer = malloc(size);
+
+    _assertm(memmove(resizedContainer, servicesContainer, size) != NULL, "Error creating new service slot.");
+    free(servicesContainer);
+
+    servicesContainer = resizedContainer;
+
+    logMessage(LOG_DEBUG, "Service slot created. Services container slots: %d", servicesCount);
+
+    return (service_t *)&servicesContainer[servicesCount - 1];
+}
+
+static void registerService(const service_id_t id, const void *service)
+{
+    _assertm1(findService(id) == NULL, "Service with id %d already registered.", id);
+
+    logMessage(LOG_DEBUG, "Registering service with id %d...", id);
+    {
+        service_t *slot = createNewServiceSlot();
+
+        slot->id = id;
+        slot->service = (void *)service;
     }
+    logMessage(LOG_DEBUG, "Service with id %d registered.", id);
 }
 
 void initializeServiceProvider()
@@ -145,7 +161,7 @@ void initializeServiceProvider()
     _engine->services = malloc(sizeof(_service_provider_t));
     {
         _engine->services->add = registerService;
-        _engine->services->get = findService;
+        _engine->services->get = _getService;
         _engine->services->count = getServiceProviderCount;
     }
 }

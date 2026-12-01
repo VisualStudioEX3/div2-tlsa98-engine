@@ -37,7 +37,7 @@
 /// @brief Service id type.
 typedef int service_id_t;
 
-typedef bool (*register_service_f)(const service_id_t, const void *);
+typedef void (*register_service_f)(const service_id_t, const void *);
 typedef const void *(*get_service_f)(const service_id_t);
 typedef int (*get_registered_services_count)();
 
@@ -48,7 +48,7 @@ typedef struct
      * @brief Registers a new service.
      * @param id Unique id used to identify the service.
      * @param service Pointer to the service.
-     * @return Returns [false] if a service is already registered with this id, [true] otherwise.
+     * @exception
      */
     const register_service_f add;
 

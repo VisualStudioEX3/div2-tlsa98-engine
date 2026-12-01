@@ -13,7 +13,7 @@
 #include "H/DIV.H"
 #include "H/FILELOG.H"
 
-#define LOG_MESSAGE_MAX_LENGTH 256
+#define LOG_MESSAGE_MAX_LENGTH 1024
 #define LOG_MESSAGE_FORMAT "%s | %s | %s\n" // "2026-10-14 19:28:18 | INFO | Hello, world!"
 #define LOGS_FOLDERNAME "LOGS"
 #define LOG_TIMESTAMP_LENGTH 20 // "2026-10-14 19:28:18"
