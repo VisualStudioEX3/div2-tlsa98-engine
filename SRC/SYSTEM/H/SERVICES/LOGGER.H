@@ -37,7 +37,7 @@ typedef struct
     /**
      * @brief Logs a debug message.
      * @param message Message to log.
-     * @param ... Optional values to formatted into mesaage.
+     * @param ... Optional values to formatted into message.
      * @remarks The logged message contains a date time stamp at the start of line followed by the log level tag like as follow:
      * "2026-10-14 19:28:18 | DEBUG | Hello, world!"
      */
@@ -46,7 +46,7 @@ typedef struct
     /**
      * @brief Logs a debug message (Variadic).
      * @param message Message to log.
-     * @param args Values to formatted into mesaage.
+     * @param args Values to formatted into message.
      * @remarks The logged message contains a date time stamp at the start of line followed by the log level tag like as follow:
      * "2026-10-14 19:28:18 | DEBUG | Hello, world!"
      */
@@ -55,7 +55,7 @@ typedef struct
     /**
      * @brief Logs an information message.
      * @param message Message to log.
-     * @param ... Optional values to formatted into mesaage.
+     * @param ... Optional values to formatted into message.
      * @remarks The logged message contains a date time stamp at the start of line followed by the log level tag like as follow:
      * "2026-10-14 19:28:18 | INFO | Hello, world!"
      */
@@ -64,7 +64,7 @@ typedef struct
     /**
      * @brief Logs an information message (Variadic).
      * @param message Message to log.
-     * @param args Values to formatted into mesaage.
+     * @param args Values to formatted into message.
      * @remarks The logged message contains a date time stamp at the start of line followed by the log level tag like as follow:
      * "2026-10-14 19:28:18 | INFO | Hello, world!"
      */
@@ -73,7 +73,7 @@ typedef struct
     /**
      * @brief Logs a warning message.
      * @param message Message to log.
-     * @param ... Optional values to formatted into mesaage.
+     * @param ... Optional values to formatted into message.
      * @remarks The logged message contains a date time stamp at the start of line followed by the log level tag like as follow:
      * "2026-10-14 19:28:18 | WARN | Hello, world!"
      */
@@ -82,7 +82,7 @@ typedef struct
     /**
      * @brief Logs a warning message (Variadic).
      * @param message Message to log.
-     * @param args Values to formatted into mesaage.
+     * @param args Values to formatted into message.
      * @remarks The logged message contains a date time stamp at the start of line followed by the log level tag like as follow:
      * "2026-10-14 19:28:18 | WARN | Hello, world!"
      */
@@ -91,7 +91,7 @@ typedef struct
     /**
      * @brief Logs an error message.
      * @param message Message to log.
-     * @param ... Optional values to formatted into mesaage.
+     * @param ... Optional values to formatted into message.
      * @remarks The logged message contains a date time stamp at the start of line followed by the log level tag like as follow:
      * "2026-10-14 19:28:18 | ERROR | Hello, world!"
      */
@@ -100,7 +100,7 @@ typedef struct
     /**
      * @brief Logs an error message (Variadic).
      * @param message Message to log.
-     * @param args Values to formatted into mesaage.
+     * @param args Values to formatted into message.
      * @remarks The logged message contains a date time stamp at the start of line followed by the log level tag like as follow:
      * "2026-10-14 19:28:18 | ERROR | Hello, world!"
      */
@@ -109,7 +109,7 @@ typedef struct
     /**
      * @brief Logs a critical error message.
      * @param message Message to log.
-     * @param ... Optional values to formatted into mesaage.
+     * @param ... Optional values to formatted into message.
      * @remarks The logged message contains a date time stamp at the start of line followed by the log level tag like as follow:
      * "2026-10-14 19:28:18 | CRITICAL | Hello, world!"
      */
@@ -118,7 +118,7 @@ typedef struct
     /**
      * @brief Logs a critical error message (Variadic).
      * @param message Message to log.
-     * @param args Values to formatted into mesaage.
+     * @param args Values to formatted into message.
      * @remarks The logged message contains a date time stamp at the start of line followed by the log level tag like as follow:
      * "2026-10-14 19:28:18 | CRITICAL | Hello, world!"
      */

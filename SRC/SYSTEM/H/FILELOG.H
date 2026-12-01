@@ -42,7 +42,7 @@ void closeLogFile(const char *closeMessage);
  * @brief Logs a formatted message.
  * @param level Debug level.
  * @param message Message to log.
- * @param ... Optional values to formatted into mesaage.
+ * @param ... Optional values to formatted into message.
  * @returns Returns the formatted message, if was logged, [NULL] otherwise.
  * @remarks The logged message contains a date time stamp at the start of line followed by the log level tag like as follow:
  * "2026-10-14 19:28:18 | INFO | Hello, world!"
@@ -53,7 +53,7 @@ char *logMessage(const E_LOG_LEVEL level, const char *message, ...);
  * @brief Logs a formatted message (Variadic).
  * @param level Debug level.
  * @param message Message to log.
- * @param args Values to formatted into mesaage.
+ * @param args Values to formatted into message.
  * @returns Returns the formatted message, if was logged, [NULL] otherwise.
  * @remarks The logged message contains a date time stamp at the start of line followed by the log level tag like as follow:
  * "2026-10-14 19:28:18 | INFO | Hello, world!"
