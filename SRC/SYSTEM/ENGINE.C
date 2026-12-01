@@ -32,6 +32,7 @@ typedef struct
 typedef struct
 {
     assert_message_f assertMessage;
+    assert_message_args_f assertMessageArgs;
 } _debug_t;
 
 typedef struct
@@ -45,6 +46,48 @@ typedef struct
 static int servicesCount = 0;
 static service_t servicesContainer[32];
 static _tlsa98_engine_t *_engine;
+
+// Debug functions //
+
+static void assertMessage(const bool condition, const string expr, const string message)
+{
+    if (!condition)
+    {
+#ifndef NDEBUG
+        if (message == NULL)
+            logMessage(LOG_CRITICAL, "%s:%d: %s", __FILE__, __LINE__, expr);
+        else
+            logMessage(LOG_CRITICAL, "%s | %s:%d: %s", message, __FILE__, __LINE__, expr);
+
+        __assert(0, expr, __FILE__, __LINE__);
+#else
+        logMessage(LOG_CRITICAL, message == NULL ? "Assertion failed!" : message);
+        abort();
+#endif
+    }
+}
+
+static void assertMessageArgs(const bool condition, const string expr, const string message, ...)
+{
+    string assertMessageBuffer[768];
+
+    if (!condition)
+    {
+        va_list args;
+
+        va_start(args, message);
+        vsprintf(*assertMessageBuffer, message, args);
+        va_end(args);
+
+        assertMessage(false, expr, message);
+    }
+}
+
+#define _assert(expr) assertMessage(expr, #expr, NULL)
+#define _assertm(expr, message) assertMessage(expr, #expr, message);
+#define _assertm1(expr, message, arg1) assertMessageArgs(expr, #expr, message, arg1);
+#define _assertm2(expr, message, arg1, arg2) assertMessageArgs(expr, #expr, message, arg1, arg2);
+#define _assertm3(expr, message, arg1, arg2, arg3) assertMessageArgs(expr, #expr, message, arg1, arg2, arg3);
 
 // Service provider //
 
@@ -131,31 +174,12 @@ static void setEngineVersion()
     }
 }
 
-// Debug functions //
-
-static void _assert(const bool condition, const string expr, const string message)
-{
-    if (!condition)
-    {
-#ifndef NDEBUG
-        if (message == NULL)
-            logMessage(LOG_CRITICAL, "%s:%d: %s", __FILE__, __LINE__, expr);
-        else
-            logMessage(LOG_CRITICAL, "%s | %s:%d: %s", message, __FILE__, __LINE__, expr);
-
-        __assert(0, expr, __FILE__, __LINE__);
-#else
-        logMessage(LOG_CRITICAL, message == NULL ? "Assertion failed!" : message);
-        abort();
-#endif
-    }
-}
-
 static void setEngineDebugFunctions()
 {
     _engine->debug = malloc(sizeof(_debug_t));
     {
-        _engine->debug->assertMessage = _assert;
+        _engine->debug->assertMessage = assertMessage;
+        _engine->debug->assertMessageArgs = assertMessageArgs;
     }
 }
 
