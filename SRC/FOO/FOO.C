@@ -27,7 +27,6 @@ static void div_getHelloWorldMessage()
 
     foo_service_t *fooService = (foo_service_t *)getService(FOO_SERVICE);
 
-    assert(fooService != NULL);
     assert(fooService->getHelloWorldMessage != NULL);
 
     arg = div_readStringParameter();
@@ -45,7 +44,7 @@ void registerFooService()
     logger->debug("Initializating FOO service...");
 
     service.getHelloWorldMessage = getHelloWorldMessage;
-    assertm(addService(FOO_SERVICE, &service), "Error registering FOO service.");
+    addService(FOO_SERVICE, &service);
 
     logger->debug("FOO service initialized.");
 }

@@ -211,7 +211,7 @@ void registerStringService()
     service.join = stringJoin;
     service.joinArgs = stringJoinArgs;
 
-    assertm(addService(STRING_SERVICE, &service), "Error registering string service.");
+    addService(STRING_SERVICE, &service);
 
     logger->debug("String service initialized.");
 }
