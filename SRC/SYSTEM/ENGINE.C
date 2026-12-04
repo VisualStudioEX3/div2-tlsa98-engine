@@ -84,10 +84,10 @@ static void assertMessageArgs(const bool condition, const string expr, const str
 }
 
 #define _assert(expr) assertMessage(expr, #expr, NULL)
-#define _assertm(expr, message) assertMessage(expr, #expr, message);
-#define _assertm1(expr, message, arg1) assertMessageArgs(expr, #expr, message, arg1);
-#define _assertm2(expr, message, arg1, arg2) assertMessageArgs(expr, #expr, message, arg1, arg2);
-#define _assertm3(expr, message, arg1, arg2, arg3) assertMessageArgs(expr, #expr, message, arg1, arg2, arg3);
+#define _assertm(expr, message) assertMessage(expr, #expr, message)
+#define _assertm1(expr, message, arg1) assertMessageArgs(expr, #expr, message, arg1)
+#define _assertm2(expr, message, arg1, arg2) assertMessageArgs(expr, #expr, message, arg1, arg2)
+#define _assertm3(expr, message, arg1, arg2, arg3) assertMessageArgs(expr, #expr, message, arg1, arg2, arg3)
 
 // Service provider //
 
