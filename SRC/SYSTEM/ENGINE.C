@@ -183,7 +183,6 @@ static void setEngineVersion()
         version->major = TLSA98_ENGINE_VERSION_MAJOR;
         version->minor = TLSA98_ENGINE_VERSION_MINOR;
         version->revision = TLSA98_ENGINE_VERSION_REVISION;
-        version->reserved = 0;
 
         logMessage(LOG_INFO, "Engine version: %i.%i.%i", version->major, version->minor, version->revision);
     }

@@ -123,12 +123,16 @@ typedef struct
 #define TLSA98_ENGINE_SIGNATURE_EQUALS (engine->signature == TLSA98_ENGINE_SIGNATURE)
 
 /**
- * @brief Checks if engine instance major and minor version are major or equal than major and minor parameters.
- * @param _major Required major version.
- * @param _minor Required minor version.
- * @return Returns [true] if engine instance major and minor version are major or equal than requiured [_major] and [_minor] parameters, [false] otherwise.
+ * @brief Checks if engine instance version is equal or major than the requested version.
+ * @param _major Required version major number.
+ * @param _minor Required version minor number.
+ * @param _revision Required version revision number.
+ * @return Returns [true] if engine instance major and minor version are major or equal than requiured [major], [minor] and [revision] parameters, [false] otherwise.
  */
-#define TLSA98_ENGINE_VERSION_MAJOR_OR_EQUALS(_major, _minor) (engine->version->major >= _major && engine->version->minor >= _minor)
+#define TLSA98_ENGINE_VERSION_MAJOR_OR_EQUALS(_major, _minor, _revision) ( \
+    (engine->version->major >= _major) &&                                  \
+    (engine->version->minor >= _minor) &&                                  \
+    (engine->version->revision >= _revision))
 
 /**
  * @brief Allocates a defined amount of bytes of uninitialized storage.

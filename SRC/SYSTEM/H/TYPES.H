@@ -70,9 +70,6 @@ typedef struct
      * @remarks This number must be updated only when, on a current minor version, it required apply a bugfix or patch to solve problems whitout require make changes on API or current behaviours. If the fix implies implement new features, new top services or change any current expected behaviour, this should be considered as new minor version. If the fix implies remove or create new feature that broken the API compatibility, must be considered as new major version.
      */
     byte revision;
-
-    /// @brief Value reserved for future purposes.
-    byte reserved;
 } version_t;
 
 #endif
