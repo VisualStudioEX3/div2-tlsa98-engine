@@ -66,8 +66,7 @@ typedef struct
     const get_registered_services_count count;
 } service_provider_t;
 
-typedef void (*assert_message_f)(bool, string, string);
-typedef void (*assert_message_args_f)(bool, string, string, ...);
+typedef void (*assert_message_f)(const bool, const string, const string, const string, const int, ...);
 
 /// @brief Diagnostic functions.
 typedef struct
@@ -77,19 +76,10 @@ typedef struct
      * @param condition Condition to assert.
      * @param expression String representation of the expresion to assert.
      * @param message Optional. Message to log with the diagnostic data.
-     * @remarks Use [assert] macro instead.
+     * @param ... Optional values to formatted into message.
+     * @remarks Use [assert], [assertm], [assertm1], [assertm2] and [assertm3] macro instead.
      */
     const assert_message_f assertMessage;
-
-    /**
-     * @brief Asserts a condition.
-     * @param condition Condition to assert.
-     * @param expression String representation of the expresion to assert.
-     * @param message Optional. Message to log with the diagnostic data.
-     * @param args Optional values to formatted into message.
-     * @remarks Use [assertm] macro instead.
-     */
-    const assert_message_args_f assertMessageArgs;
 } debug_t;
 
 /**
@@ -245,7 +235,7 @@ typedef struct
  *
  * IMPORTANT: In TLSA98 Engine, by design, this macro always terminates the execution of the program, even if [NDEBUG] macro is defined. Use this assertion macro to define break points (in a meaning of terminate the execution) on critical conditions in case of error.
  */
-#define assert(expr) engine->debug->assertMessage(expr, #expr, NULL)
+#define assert(expr) engine->debug->assertMessage(expr, #expr, NULL, __FILE__, __LINE__)
 
 /**
  * @brief Evaluates a condition and terminates the execution if it fails.
@@ -264,7 +254,7 @@ typedef struct
  *
  * IMPORTANT: In TLSA98 Engine, by design, this macro always terminates the execution of the program, even if [NDEBUG] macro is defined. Use this assertion macro to define break points (in a meaning of terminate the execution) on critical conditions in case of error.
  */
-#define assertm(expr, message) engine->debug->assertMessage(expr, #expr, message)
+#define assertm(expr, message) engine->debug->assertMessage(expr, #expr, message, __FILE__, __LINE__)
 
 /**
  * @brief Evaluates a condition and terminates the execution if it fails.
@@ -273,7 +263,7 @@ typedef struct
  * @param arg1 Argument 1 to format the message.
  * @related assertm
  */
-#define assertm1(expr, message, arg1) engine->debug->assertMessage(expr, #expr, message, arg1)
+#define assertm1(expr, message, arg1) engine->debug->assertMessage(expr, #expr, message, __FILE__, __LINE__, arg1)
 
 /**
  * @brief Evaluates a condition and terminates the execution if it fails.
@@ -283,7 +273,7 @@ typedef struct
  * @param arg2 Argument 2 to format the message.
  * @related assertm
  */
-#define assertm2(expr, message, arg1, arg2) engine->debug->assertMessage(expr, #expr, message, arg1, arg2)
+#define assertm2(expr, message, arg1, arg2) engine->debug->assertMessage(expr, #expr, message, __FILE__, __LINE__, arg1, arg2)
 
 /**
  * @brief Evaluates a condition and terminates the execution if it fails.
@@ -294,6 +284,6 @@ typedef struct
  * @param arg3 Argument 3 to format the message.
  * @related assertm
  */
-#define assertm3(expr, message, arg1, arg2, arg3) engine->debug->assertMessage(expr, #expr, message, arg1, arg2, arg3)
+#define assertm3(expr, message, arg1, arg2, arg3) engine->debug->assertMessage(expr, #expr, message, __FILE__, __LINE__, arg1, arg2, arg3)
 
 #endif

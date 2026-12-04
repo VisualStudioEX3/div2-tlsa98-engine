@@ -32,7 +32,6 @@ typedef struct
 typedef struct
 {
     assert_message_f assertMessage;
-    assert_message_args_f assertMessageArgs;
 } _debug_t;
 
 typedef struct
@@ -49,45 +48,45 @@ static _tlsa98_engine_t *_engine;
 
 // Debug functions //
 
-static void assertMessage(const bool condition, const string expr, const string message)
+static void assertMessage(const bool condition, const string expr, const string message, const string file, const int line, ...)
 {
-    if (!condition)
-    {
-#ifndef NDEBUG
-        if (message == NULL)
-            logMessage(LOG_CRITICAL, "%s:%d: %s", __FILE__, __LINE__, expr);
-        else
-            logMessage(LOG_CRITICAL, "%s | %s:%d: %s", message, __FILE__, __LINE__, expr);
-
-        __assert(0, expr, __FILE__, __LINE__);
-#else
-        logMessage(LOG_CRITICAL, message == NULL ? "Assertion failed!" : message);
-        abort();
-#endif
-    }
-}
-
-static void assertMessageArgs(const bool condition, const string expr, const string message, ...)
-{
-    string assertMessageBuffer[768];
-
     if (!condition)
     {
         va_list args;
+        string assertMessageBuffer[768];
 
-        va_start(args, message);
-        vsprintf(*assertMessageBuffer, message, args);
+        va_start(args, line);
+
+#ifndef NDEBUG
+        if (message == NULL)
+            logMessage(LOG_CRITICAL, "%s:%d: %s", file, line, expr);
+        else
+        {
+            vsprintf(*assertMessageBuffer, message, args);
+            logMessage(LOG_CRITICAL, "%s | %s:%d: %s", assertMessageBuffer, file, line, expr);
+        }
+
+        __assert(0, expr, file, line);
+#else
+        if (message == NULL)
+            logMessage(LOG_CRITICAL, "Assertion failed!");
+        else
+        {
+            vsprintf(*assertMessageBuffer, message, args);
+            logMessage(LOG_CRITICAL, assertMessageBuffer);
+        }
+
+        abort();
+#endif
         va_end(args);
-
-        assertMessage(false, expr, message);
     }
 }
 
-#define _assert(expr) assertMessage(expr, #expr, NULL)
-#define _assertm(expr, message) assertMessage(expr, #expr, message)
-#define _assertm1(expr, message, arg1) assertMessageArgs(expr, #expr, message, arg1)
-#define _assertm2(expr, message, arg1, arg2) assertMessageArgs(expr, #expr, message, arg1, arg2)
-#define _assertm3(expr, message, arg1, arg2, arg3) assertMessageArgs(expr, #expr, message, arg1, arg2, arg3)
+#define _assert(expr) assertMessage(expr, #expr, NULL, __FILE__, __LINE__)
+#define _assertm(expr, message) assertMessage(expr, #expr, message, __FILE__, __LINE__)
+#define _assertm1(expr, message, arg1) assertMessage(expr, #expr, message, __FILE__, __LINE__, arg1)
+#define _assertm2(expr, message, arg1, arg2) assertMessage(expr, #expr, message, __FILE__, __LINE__, arg1, arg2)
+#define _assertm3(expr, message, arg1, arg2, arg3) assertMessage(expr, #expr, message, __FILE__, __LINE__, arg1, arg2, arg3)
 
 // Service provider //
 
@@ -195,7 +194,6 @@ static void setEngineDebugFunctions()
     _engine->debug = malloc(sizeof(_debug_t));
     {
         _engine->debug->assertMessage = assertMessage;
-        _engine->debug->assertMessageArgs = assertMessageArgs;
     }
 }
 
