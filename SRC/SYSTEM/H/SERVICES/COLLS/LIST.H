@@ -27,6 +27,15 @@ typedef void *list_t;
  */
 typedef void *list_enumerator_t;
 
+/**
+ * @brief List find comparer function predicate.
+ * @param value Pointer to the input value to compare.
+ * @param args List of values used in comparison.
+ * @returns The predicate must return [true] if both values ​​satisfy the comparison, otherwise, [false].
+ * @see list_service_t.find
+ */
+typedef bool (*list_find_item_comparer_f)(const void *, va_list);
+
 typedef list_t *(*list_create_f)(void);
 typedef void (*list_destroy_f)(const list_t *);
 typedef void (*list_clear_f)(const list_t *);
@@ -38,12 +47,13 @@ typedef void (*list_remove_item_f)(list_t *, void *);
 typedef void (*list_remove_item_at_f)(list_t *, const int);
 typedef void *(*list_get_item_f)(const list_t *, const int);
 typedef void (*list_set_item_f)(const list_t *, const int, void *);
+typedef int (*list_get_item_index_f)(const list_t *, const void *);
+typedef void *(*list_find_item_f)(const list_t *, const void *, const list_find_item_comparer_f, ...);
+typedef void *(*list_find_item_args_f)(const list_t *, const void *, const list_find_item_comparer_f, va_list);
 typedef list_enumerator_t *(*list_get_enumerator_f)(const list_t *);
 typedef bool (*list_read_next_item_f)(list_enumerator_t, void **);
 
-/**
- * @brief List service.
- */
+/// @brief List service.
 typedef struct
 {
     /**
@@ -146,6 +156,39 @@ typedef struct
      * @exception INDEX_OUT_OF_RANGE Index is out of range.
      */
     const list_set_item_f set;
+
+    /**
+     * @brief Gets the index of a item in a list.
+     * @param list Pointer to the list.
+     * @param value Pointer to the value to find index.
+     * @returns Returns the index of the value.
+     * @exception NULL_LIST_POINTER The list pointer is [NULL].
+     * @exception EMPTY_LIST List is empty.
+     * @exception LIST_ITEM_NOT_FOUND List item not found.
+     */
+    const list_get_item_index_f getIndex;
+
+    /**
+     * @brief Looks for the first item thats satisfy the comparison predicate in a list.
+     * @param list Pointer to the list.
+     * @param predicate Function comparer used to find the item.
+     * @param ... Optional list of values to pass to function comparer.
+     * @returns Returns the found item, otherwise [NULL].
+     * @exception NULL_LIST_POINTER The list pointer is [NULL].
+     * @exception NULL_FIND_ITEM_COMPARER_PREDICATE The find item comparer function is [NULL].
+     */
+    const list_find_item_f find;
+
+    /**
+     * @brief Looks for the first item thats satisfy the comparison predicate in a list.
+     * @param list Pointer to the list.
+     * @param predicate Function comparer used to find the item.
+     * @param args List of values to pass to function comparer.
+     * @returns Returns the found item, otherwise [NULL].
+     * @exception NULL_LIST_POINTER The list pointer is [NULL].
+     * @exception NULL_FIND_ITEM_COMPARER_PREDICATE The find item comparer function is [NULL].
+     */
+    const list_find_item_args_f findArgs;
 
     /**
      * @brief Creates an enumerator for a list.

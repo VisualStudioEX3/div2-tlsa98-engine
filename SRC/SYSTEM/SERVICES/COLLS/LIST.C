@@ -41,6 +41,9 @@ typedef struct
     list_remove_item_at_f removeAt;
     list_get_item_f get;
     list_set_item_f set;
+    list_get_item_index_f getIndex;
+    list_find_item_f find;
+    list_find_item_args_f findArgs;
     list_get_enumerator_f getEnumerator;
     list_read_next_item_f readNext;
 } _list_service_t;
@@ -49,6 +52,8 @@ typedef struct
 #define assert_list_is_not_empty(list) (assertm(((_list_t *)list)->count > 0, "The list is empty."))
 #define assert_valid_index(list, index) (assertm1(((index >= 0) && (index < ((_list_t *)list)->count)), "Index is out of range (index: %d).", index))
 #define assert_node_is_created(node) (assertm(node != NULL, "Error allocating memory for list node."))
+#define assert_node_is_found(node) (assertm(node != NULL, "List item not found."))
+#define assert_find_item_comparer_function_is_not_null(predicate) (assertm(predicate != NULL, "The list find item comparer function is null."))
 
 static const logger_service_t *logger;
 static _list_service_t service;
@@ -163,7 +168,7 @@ static void removeListItem(list_t *list, const void *value)
     while (node->value != value)
     {
         node = node->next;
-        assertm(node != NULL, "List item not found.");
+        assert_node_is_found(node);
         prev = node;
     }
 
@@ -238,6 +243,54 @@ static void setListItem(const list_t *list, const int index, void *value)
     node->value = value;
 }
 
+static int getListItemIndex(const list_t *list, const void *value)
+{
+    assert_list_is_not_null(list);
+    assert_list_is_not_empty(list);
+
+    const _list_t *ls = (_list_t *)list;
+    _list_node_t *node = ls->head;
+    int i;
+
+    for (i = 0; i < ls->count; i++)
+        if (node->value == value)
+            break;
+
+    assert_node_is_found(node);
+
+    return i;
+}
+
+static void *findListItem(const list_t *list, const list_find_item_comparer_f predicate, ...)
+{
+    assert_list_is_not_null(list);
+    assert_find_item_comparer_function_is_not_null(predicate);
+
+    va_list args;
+
+    va_copy(args, predicate);
+    void *value = findListItemArgs(list, predicate, args);
+    va_end(args);
+
+    return value;
+}
+
+static void *findListItemArgs(const list_t *list, const list_find_item_comparer_f predicate, va_list args)
+{
+    assert_list_is_not_null(list);
+    assert_find_item_comparer_function_is_not_null(predicate);
+
+    const _list_t *ls = (_list_t *)list;
+    _list_node_t *node = ls->head;
+
+    while (node != NULL && !predicate(node->value, args))
+        node = node->next;
+
+    return node != NULL
+               ? node->value
+               : NULL;
+}
+
 static list_enumerator_t *getListEnumerator(const list_t *list)
 {
     assert_list_is_not_null(list);
@@ -287,6 +340,9 @@ void regisgterListService()
     service.removeAt = removeListItemAt;
     service.get = getListItem;
     service.set = setListItem;
+    service.getIndex = getListItemIndex;
+    service.find = findListItem;
+    service.findArgs = findListItemArgs;
     service.getEnumerator = getListEnumerator;
     service.readNext = readNextListItem;
 
