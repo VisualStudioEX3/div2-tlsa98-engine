@@ -22,7 +22,7 @@ typedef void *list_t;
 /**
  * @brief List enumerator.
  * @remarks An enumerator object to iterate each item sequentially.
- * @see list_service_t.getListEnumerator
+ * @see list_service_t.getEnumerator
  * @see list_service_t.readNext
  */
 typedef void *list_enumerator_t;
@@ -66,15 +66,15 @@ typedef struct
     /**
      * @brief Destroys a list.
      * @param list Pointer to the list to destroy.
-     * @remarks Clears the content and free the memory allocated por the list.
+     * @remarks Clears the content and free the memory allocated by the list.
      * @exception NULL_LIST_POINTER The list pointer is [NULL].
      */
     const list_destroy_f destroy;
 
     /**
-     * @brief Clears the conrtent of a list.
+     * @brief Clears the content of a list.
      * @param list Pointer to the list to clear.
-     * @remarks This function remove all items but not release the list. Use [clearList] method to release the list and their memory allocated.
+     * @remarks This function removes all items but not release the list. Use [clearList] method to release the list and their memory allocated.
      * @exception NULL_LIST_POINTER The list pointer is [NULL].
      */
     const list_clear_f clear;
@@ -99,7 +99,7 @@ typedef struct
      * @brief Adds a new item to a list.
      * @param list Pointer to the list.
      * @param value Pointer to the value to add into the list.
-     * @exception NULL_LIST_POINTER The list pointer is [NULL.
+     * @exception NULL_LIST_POINTER The list pointer is [NULL].
      * @exception LIST_NODE_CREATION_FAILED Error allocating memory for list node.
      */
     const list_add_item_f add;
@@ -213,5 +213,5 @@ typedef struct
 } list_service_t;
 
 /// @brief Register and initializes the service.
-void regisgterListService();
+void registerListService();
 #endif

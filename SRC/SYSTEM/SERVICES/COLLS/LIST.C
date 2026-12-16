@@ -323,7 +323,7 @@ static bool readNextListItem(list_enumerator_t *enumerator, void **value)
     return value != NULL;
 }
 
-void regisgterListService()
+void registerListService()
 {
     logger = (logger_service_t *)getService(LOGGER_SERVICE);
 
