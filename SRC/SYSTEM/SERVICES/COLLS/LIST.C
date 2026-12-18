@@ -52,8 +52,8 @@ typedef struct
 #define assert_list_is_not_empty(list) (assertm(((_list_t *)list)->count > 0, "The list is empty."))
 #define assert_valid_index(list, index) (assertm1(((index >= 0) && (index < ((_list_t *)list)->count)), "Index is out of range (index: %d).", index))
 #define assert_node_is_created(node) (assertm(node != NULL, "Error allocating memory for list node."))
-#define assert_node_is_found(node) (assertm(node != NULL, "List item not found."))
-#define assert_find_item_comparer_function_is_not_null(predicate) (assertm(predicate != NULL, "The list find item comparer function is null."))
+#define assert_node_found(node) (assertm(node != NULL, "List item not found."))
+#define assert_find_item_predicate_function_is_not_null(predicate) (assertm(predicate != NULL, "The list find item predicate function is null."))
 
 static const logger_service_t *logger;
 static _list_service_t service;
@@ -168,7 +168,7 @@ static void removeListItem(list_t *list, const void *value)
     while (node->value != value)
     {
         node = node->next;
-        assert_node_is_found(node);
+        assert_node_found(node);
         prev = node;
     }
 
@@ -256,15 +256,15 @@ static int getListItemIndex(const list_t *list, const void *value)
         if (node->value == value)
             break;
 
-    assert_node_is_found(node);
+    assert_node_found(node);
 
     return i;
 }
 
-static void *findListItem(const list_t *list, const list_find_item_comparer_f predicate, ...)
+static void *findListItem(const list_t *list, const list_find_item_predicate_f predicate, ...)
 {
     assert_list_is_not_null(list);
-    assert_find_item_comparer_function_is_not_null(predicate);
+    assert_find_item_predicate_function_is_not_null(predicate);
 
     va_list args;
 
@@ -275,10 +275,10 @@ static void *findListItem(const list_t *list, const list_find_item_comparer_f pr
     return value;
 }
 
-static void *findListItemArgs(const list_t *list, const list_find_item_comparer_f predicate, va_list args)
+static void *findListItemArgs(const list_t *list, const list_find_item_predicate_f predicate, va_list args)
 {
     assert_list_is_not_null(list);
-    assert_find_item_comparer_function_is_not_null(predicate);
+    assert_find_item_predicate_function_is_not_null(predicate);
 
     const _list_t *ls = (_list_t *)list;
     _list_node_t *node = ls->head;
